@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import ClockCard from './ClockCard.jsx';
 import './ClockContainer.css';
 
@@ -15,14 +15,13 @@ const ClockContainer = () => {
 
   return (
     <div className="clock-container">
-        <ClockCard time={time} />
-        {/*
+      <ClockCard time={time} />
+      {/*
         <ClockCard time={time} timezone="CET" />
         <ClockCard time={time} timezone="IST" />
         */}
     </div>
   );
-}
+};
 
 export default ClockContainer;
-

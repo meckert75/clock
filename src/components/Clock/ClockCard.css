@@ -1,29 +1,29 @@
 .clock-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    font-size: 1.5em;
-    font-weight: bold;
-    max-width: 110mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.5em;
+  font-weight: bold;
+  max-width: 110mm;
 }
 
 .responsive-clock {
-    max-width: 100%;
-    height: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Media queries for responsive design */
 @media screen and (max-width: 768px) {
-    .clock-card {
-        font-size: 1.2em;
-    }
+  .clock-card {
+    font-size: 1.2em;
+  }
 }
 
 @media screen and (max-width: 480px) {
-    .clock-card {
-        font-size: 1em;
-    }
+  .clock-card {
+    font-size: 1em;
+  }
 }

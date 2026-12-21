@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+gpg_format=$(git config --get gpg.format 2>/dev/null || true)
+gpgsign=$(git config --get commit.gpgsign 2>/dev/null || true)
+if [[ "${gpg_format}" != "ssh" ]] || [[ "${gpgsign}" != "true" ]]; then
+  echo "ERROR: SSH commit signing not configured."
+  echo "  Run: git config commit.gpgsign true && git config gpg.format ssh"
+  exit 1
+fi
+
+if ! command -v pnpm >/dev/null 2>&1; then
+  echo "ERROR: pnpm not found. Run: corepack enable"
+  exit 1
+fi
+
+pnpm exec biome check --write --staged --no-errors-on-unmatched
+
+# gitleaks secret scan — appended by /bootstrap-project (opt-in)
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks protect --staged --no-banner 2>/dev/null; then
+    echo "ERROR: gitleaks found potential secrets in staged files. Review and remove before committing."
+    exit 1
+  fi
+else
+  echo "WARNING: gitleaks not found — secret scanning skipped. Install with: brew install gitleaks"
+fi

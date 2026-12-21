@@ -1,0 +1,3 @@
+# esbuild's install script sets up the native binary Vite depends on.
+allowBuilds:
+  esbuild: true
